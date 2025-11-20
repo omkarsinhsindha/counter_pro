@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+</head>
+
+<body>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        #display,
+        .center,
+        #sec {
+            margin: auto;
+            width: 60%;
+        }
+
+        #display {
+
+            height: 60vh;
+            border: 1px solid black;
+
+        }
+
+        button {
+            width: 18%;
+            margin: 1%;
+
+        }
+
+        #sec {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            margin-left: 20%;
+        }
+    </style>
+    <div id="display">
+        <h1 style="text-align: center;font-size: 350px;">00</h1>
+    </div>
+    <input type="number" id="sec" placeholder="Eneter seconds">
+
+    </form>
+
+    <div class="btns center">
+        <button onclick="start()" style="background-color: yellow;">start</button>
+        <button onclick="reset()" style="background-color: orange;">reset</button>
+        <button onclick="resume()" style="background-color: green;">resume</button>
+        <button onclick="escape()" style="background-color: green;">escapetime</button>
+        <button onclick="stop()" style="background-color: red;">stop</button>
+    </div>
+    <div id="list"></div>
+
+    <script>
+        let tillTime;
+        let started = true;
+        let stoped = false;
+        let input = document.getElementById("sec");
+        input.addEventListener('input', function () { 
+            started=true;
+            tillTime = input.value })
+        // functions
+        let escapetime = 0;
+        let setid;
+        let t = 0;
+        let resumeF;
+
+        let stoptime;
+
+        function displayEscape() {
+            let ListTimeD = document.createElement('span');
+            ListTimeD.innerHTML = `<h4 style="color:grey">${escapetime} sec</h4>`;
+            let list = document.getElementById('list');
+            list.appendChild(ListTimeD);
+        }
+
+        function show() {
+
+            started = false;
+            let display = document.getElementById('display');
+            display.innerText = "";
+            let count = document.createElement('h1');
+            setid = setInterval(() => {
+
+                t++;
+
+
+                count.innerHTML = `<h1 style="text-align: center;font-size: 350px;">${t}</h1>`;
+                display.appendChild(count);
+                escapetime = t;
+
+
+
+                if (t > tillTime - 1) {
+t=0;
+                    clearInterval(setid);
+                    started = true;
+                }
+
+            }, 1000)
+        }
+
+
+        function start() {
+            if (started && t==0) {
+                
+                show();
+            }
+
+
+        }
+        function reset() {
+
+            clearInterval(setid)
+            t = 0;
+            show()
+        }
+
+        function stop() {
+            if(t!=0)
+            {stoped = true;
+            clearInterval(setid)}
+        }
+        function resume() {
+            if (stoped) {
+                t = escapetime;
+                show()
+                stoped = false;
+            }
+
+
+        }
+        function escape() {
+            displayEscape()
+        }
+
+    </script>
+
+</body>
+
+</html>
